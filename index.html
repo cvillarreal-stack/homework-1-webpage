@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto:wght@700&display=swap" rel="stylesheet">
   <!-- Link external CSS file -->
   <link rel="stylesheet" href="styles.css">
+  <!-- External JavaScript for DOM interactivity -->
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header>
@@ -58,6 +60,32 @@
           <li>Watching Anime</li>
           <li>Reading books</li>
         </ol>
+      </article>
+    </section>
+
+    <section id="interactive-lab" class="card-section" aria-labelledby="interactiveLabHeading">
+      <h2 id="interactiveLabHeading">Interactive DOM Playground</h2>
+
+      <article>
+        <h3>Status Message Toggle</h3>
+        <p id="statusOutput">Interactive mode ready — click the button to cycle this status.</p>
+        <button type="button" id="statusToggleBtn">Cycle Status</button>
+      </article>
+
+      <article id="liveAccentCard">
+        <h3>Live Style Preview</h3>
+        <label for="accentLiveInput">Type a CSS color name or hex code to update the border live:</label>
+        <input type="text" id="accentLiveInput" placeholder="e.g., #e94560 or teal" autocomplete="off">
+      </article>
+
+      <article>
+        <h3>Dynamic Item List</h3>
+        <form id="dynamicItemForm">
+          <label for="dynamicItemInput">Add a new item:</label>
+          <input type="text" id="dynamicItemInput" placeholder="Enter an item..." autocomplete="off">
+          <button type="submit">Add Item</button>
+        </form>
+        <ul id="dynamicItemList"></ul>
       </article>
     </section>
   </main>
