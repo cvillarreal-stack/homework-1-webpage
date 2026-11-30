@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header>
@@ -33,16 +34,27 @@
   </div>
 
   <main>
-    <section class="card-section">
+    <section class="card-section" aria-labelledby="filterHeading">
+      <h2 id="filterHeading">Filter Projects</h2>
+      <p>Choose a category to filter projects without reloading the page.</p>
+      <div class="filter-controls" role="group" aria-label="Project categories">
+        <button type="button" class="btn-submit" data-filter="all" aria-pressed="true">All Projects</button>
+        <button type="button" class="btn-submit" data-filter="web" aria-pressed="false">Web Development</button>
+        <button type="button" class="btn-submit" data-filter="game" aria-pressed="false">Game Development</button>
+      </div>
+      <p id="filterStatus" role="status" aria-live="polite">Showing all 4 projects.</p>
+    </section>
+
+    <section class="card-section" data-category-section="web">
       <h2>Web Development Projects</h2>
       <div class="project-grid">
-        <article class="project-card">
+        <article class="project-card" data-category="web">
           <h3>Personal Portfolio Website</h3>
           <p>A multi-page responsive portfolio designed with WCAG AA color contrast, semantic landmarks, and Gestalt visual hierarchy.</p>
           <p><strong>Tools:</strong> HTML5, CSS3, GitHub Pages, WAVE</p>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="web">
           <h3>Accessible Contact Form</h3>
           <p>A client-side validated web form built with explicit labels, fieldset groupings, and ARIA live error announcements.</p>
           <p><strong>Tools:</strong> Semantic HTML, ARIA, JavaScript</p>
@@ -50,16 +62,16 @@
       </div>
     </section>
 
-    <section class="card-section">
+    <section class="card-section" data-category-section="game">
       <h2>Game Development Projects</h2>
       <div class="project-grid">
-        <article class="project-card">
+        <article class="project-card" data-category="game">
           <h3>2D Platformer Prototype</h3>
           <p>An indie game prototype featuring custom player physics, collision detection, and tilemap level design.</p>
           <p><strong>Tools:</strong> Godot Engine, GDScript</p>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="game">
           <h3>Interactive UI HUD System</h3>
           <p>Modular health bar, score counter, and pause menu designed with clear figure-ground contrast for fast readability.</p>
           <p><strong>Tools:</strong> Godot UI Nodes, GDScript</p>
