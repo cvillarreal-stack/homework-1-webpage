@@ -158,7 +158,8 @@ legend {
   padding: 0 6px;
 }
 
-.form-group {
+.form-group,
+#contactForm > div {
   display: flex;
   flex-direction: column;
   margin-bottom: 12px;
@@ -196,20 +197,23 @@ textarea[aria-invalid="true"] {
   background-color: #fff5f6;
 }
 
-.error-message {
+.error-message,
+.error-text {
   color: #c81e3b; /* 5.4:1 contrast on #ffffff (Passes WCAG AA) */
   font-weight: bold;
   font-size: 0.9rem;
   margin-top: 4px;
 }
 
-.success-message {
+.success-message,
+#contactSuccess {
   color: #0f3460;
   font-weight: bold;
   margin-top: 10px;
 }
 
 .btn-submit,
+#contactForm button[type="submit"],
 #statusToggleBtn,
 #dynamicItemForm button[type="submit"] {
   background-color: #0f3460;
@@ -225,6 +229,8 @@ textarea[aria-invalid="true"] {
 
 .btn-submit:hover,
 .btn-submit:focus,
+#contactForm button[type="submit"]:hover,
+#contactForm button[type="submit"]:focus,
 #statusToggleBtn:hover,
 #statusToggleBtn:focus,
 #dynamicItemForm button[type="submit"]:hover,
@@ -283,6 +289,20 @@ textarea[aria-invalid="true"] {
   background-color: #9e152c;
   outline: 2px solid #1a1a2e;
   outline-offset: 2px;
+}
+
+#githubProfileCard {
+  margin-top: 10px;
+  padding: 14px;
+  background-color: #f8f9fa;
+  border: 1.5px solid #0f3460;
+  border-left: 4px solid #e94560;
+  border-radius: 6px;
+}
+
+#githubProfileCard h3 {
+  color: #1a1a2e;
+  margin-bottom: 6px;
 }
 
 /* 4. ID SELECTORS (Footer) */
