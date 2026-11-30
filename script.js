@@ -1,8 +1,8 @@
 (function () {
   const statusMessages = [
-    "Interactive mode ready — click the button to cycle this status.",
-    "Status updated via addEventListener('click') using your card layout.",
-    "DOM interactions verified — ready for GitHub Pages and Campuswire."
+    "Current focus: Building interactive web pages and clean HTML/CSS.",
+    "Current focus: Coding games on Godot.",
+    "Current focus: Watching anime and reading books."
   ];
   let statusIndex = 0;
 
