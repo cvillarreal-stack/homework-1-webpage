@@ -40,8 +40,8 @@
       <h2>About Me</h2>
       <div class="about-flex">
         <p>Hello! I am a student at Campus.edu and I'm taking Web Development and interested in technology and coding.</p>
-        <img class="profile-img" 
-             src="https://dummyimage.com/150x150/cccccc/000000.png&text=Profile" 
+        <img class="profile-img"
+             src="https://dummyimage.com/150x150/cccccc/000000.png&text=Profile"
              alt="Profile picture of Cody Villarreal">
       </div>
     </section>
@@ -52,7 +52,7 @@
         <h3>Web Development &amp; Tech</h3>
         <p>Learning how the web works and building clean HTML structures.</p>
       </article>
-      
+
       <article>
         <h3>Top 3 Things I Enjoy:</h3>
         <ol>
@@ -68,7 +68,7 @@
 
       <article>
         <h3>Status Message Toggle</h3>
-       <p id="statusOutput">Current focus: Building interactive web pages and clean HTML/CSS.</p>
+        <p id="statusOutput">Current focus: Building interactive web pages and clean HTML/CSS.</p>
         <button type="button" id="statusToggleBtn">Cycle Status</button>
       </article>
 
@@ -87,6 +87,37 @@
         </form>
         <ul id="dynamicItemList"></ul>
       </article>
+
+      <article>
+        <h3>GitHub Profile Card</h3>
+        <div id="githubProfileCard" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <section id="contact-section" class="card-section" aria-labelledby="contactFormHeading">
+      <h2 id="contactFormHeading">Contact Form</h2>
+      <form id="contactForm" novalidate>
+        <div>
+          <label for="contactName">Name</label>
+          <input type="text" id="contactName" name="name" aria-describedby="contactNameError">
+          <p id="contactNameError" class="error-text" role="alert"></p>
+        </div>
+
+        <div>
+          <label for="contactEmail">Email</label>
+          <input type="email" id="contactEmail" name="email" aria-describedby="contactEmailError">
+          <p id="contactEmailError" class="error-text" role="alert"></p>
+        </div>
+
+        <div>
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="message" rows="4" aria-describedby="contactMessageError"></textarea>
+          <p id="contactMessageError" class="error-text" role="alert"></p>
+        </div>
+
+        <button type="submit">Send Message</button>
+        <p id="contactSuccess" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
