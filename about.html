@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header>
@@ -37,8 +38,8 @@
       <h2>About Me</h2>
       <div class="about-flex">
         <p>I am currently studying Web Development at Campus.edu. My goal is to build clean, accessible, user-friendly applications on the web while developing 2D games in my spare time.</p>
-        <img class="profile-img" 
-             src="https://dummyimage.com/150x150/cccccc/000000.png&text=Profile" 
+        <img class="profile-img"
+             src="https://dummyimage.com/150x150/cccccc/000000.png&text=Profile"
              alt="Profile picture of Cody Villarreal">
       </div>
     </section>
@@ -98,36 +99,87 @@
   </footer>
 
   <script>
-    document.getElementById('contact-form').addEventListener('submit', function (event) {
-      event.preventDefault();
-      let isValid = true;
-      const successMsg = document.getElementById('form-success');
-      successMsg.hidden = true;
+    (function () {
+      const form = document.querySelector('#contact-form');
+      if (!form) return;
 
+      const successMsg = document.querySelector('#form-success');
       const rules = [
-        { id: 'full-name', errorId: 'name-error', valid: (v) => v.trim().length > 0 },
-        { id: 'email', errorId: 'email-error', valid: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
-        { id: 'message', errorId: 'message-error', valid: (v) => v.trim().length > 0 }
+        {
+          id: 'full-name',
+          errorId: 'name-error',
+          valid: (v) => v.trim().length > 0
+        },
+        {
+          id: 'email',
+          errorId: 'email-error',
+          valid: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())
+        },
+        {
+          id: 'message',
+          errorId: 'message-error',
+          valid: (v) => v.trim().length > 0
+        }
       ];
 
-      rules.forEach(({ id, errorId, valid }) => {
-        const field = document.getElementById(id);
-        const errorSpan = document.getElementById(errorId);
+      function validateSingleRule({ id, errorId, valid }) {
+        const field = document.querySelector(`#${id}`);
+        const errorSpan = document.querySelector(`#${errorId}`);
+        if (!field || !errorSpan) return true;
+
         if (!valid(field.value)) {
           field.setAttribute('aria-invalid', 'true');
           errorSpan.hidden = false;
-          isValid = false;
-        } else {
-          field.removeAttribute('aria-invalid');
-          errorSpan.hidden = true;
+          return false;
         }
+
+        field.removeAttribute('aria-invalid');
+        errorSpan.hidden = true;
+        return true;
+      }
+
+      // Clear errors automatically when the user corrects a field
+      rules.forEach((rule) => {
+        const field = document.querySelector(`#${rule.id}`);
+        if (!field) return;
+
+        field.addEventListener('input', () => {
+          if (field.getAttribute('aria-invalid') === 'true') {
+            validateSingleRule(rule);
+          }
+        });
       });
 
-      if (isValid) {
-        successMsg.hidden = false;
-        this.reset();
-      }
-    });
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (successMsg) {
+          successMsg.hidden = true;
+        }
+
+        const results = rules.map(validateSingleRule);
+        const allValid = results.every(Boolean);
+        const firstInvalidIndex = results.findIndex((ok) => !ok);
+
+        if (firstInvalidIndex !== -1) {
+          const firstField = document.querySelector(`#${rules[firstInvalidIndex].id}`);
+          if (firstField) {
+            firstField.focus();
+          }
+          return;
+        }
+
+        if (allValid && successMsg) {
+          successMsg.hidden = false;
+          form.reset();
+          rules.forEach(({ id, errorId }) => {
+            const field = document.querySelector(`#${id}`);
+            const errorSpan = document.querySelector(`#${errorId}`);
+            if (field) field.removeAttribute('aria-invalid');
+            if (errorSpan) errorSpan.hidden = true;
+          });
+        }
+      });
+    })();
   </script>
 </body>
 </html>
