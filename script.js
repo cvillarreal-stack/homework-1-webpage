@@ -6,17 +6,20 @@
   ];
   let statusIndex = 0;
 
-  const statusToggleBtn = document.getElementById("statusToggleBtn");
-  const statusOutput = document.getElementById("statusOutput");
+  // Deliverable 1: DOM interactions (including querySelector + addEventListener)
+  const statusToggleBtn = document.querySelector("#statusToggleBtn");
+  const statusOutput = document.querySelector("#statusOutput");
 
-  const accentLiveInput = document.getElementById("accentLiveInput");
-  const liveAccentCard = document.getElementById("liveAccentCard");
+  const accentLiveInput = document.querySelector("#accentLiveInput");
+  const liveAccentCard = document.querySelector("#liveAccentCard");
 
-  const dynamicItemForm = document.getElementById("dynamicItemForm");
-  const dynamicItemInput = document.getElementById("dynamicItemInput");
-  const dynamicItemList = document.getElementById("dynamicItemList");
+  const dynamicItemForm = document.querySelector("#dynamicItemForm");
+  const dynamicItemInput = document.querySelector("#dynamicItemInput");
+  const dynamicItemList = document.querySelector("#dynamicItemList");
 
-  // 1. Button updates visible text on click
+  const toggleNotesBtn = document.querySelector("#toggleNotesBtn");
+  const extraNotesPanel = document.querySelector("#extraNotesPanel");
+
   if (statusToggleBtn && statusOutput) {
     statusToggleBtn.addEventListener("click", () => {
       statusIndex = (statusIndex + 1) % statusMessages.length;
@@ -24,7 +27,6 @@
     });
   }
 
-  // 2. Style & class change in real time as user types
   if (accentLiveInput && liveAccentCard) {
     accentLiveInput.addEventListener("input", (event) => {
       const typedValue = event.target.value.trim();
@@ -42,7 +44,14 @@
     });
   }
 
-  // Helper to create an <li> with a Remove button
+  if (toggleNotesBtn && extraNotesPanel) {
+    toggleNotesBtn.addEventListener("click", () => {
+      const isExpanded = toggleNotesBtn.getAttribute("aria-expanded") === "true";
+      toggleNotesBtn.setAttribute("aria-expanded", String(!isExpanded));
+      extraNotesPanel.hidden = isExpanded;
+    });
+  }
+
   function createDynamicListItem(text) {
     const listItem = document.createElement("li");
 
@@ -62,7 +71,6 @@
     return listItem;
   }
 
-  // 3. Add items with createElement + appendChild
   if (dynamicItemForm && dynamicItemInput && dynamicItemList) {
     dynamicItemForm.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -77,5 +85,111 @@
       dynamicItemInput.value = "";
       dynamicItemInput.focus();
     });
+  }
+
+  // Deliverable 2: Accessible contact form validation (no alert())
+  const contactForm = document.querySelector("#contactForm");
+  if (contactForm) {
+    const validators = [
+      {
+        input: contactForm.querySelector("#contactName"),
+        errorEl: contactForm.querySelector("#contactNameError"),
+        validate: (val) => (val.length > 0 ? "" : "Please enter your name.")
+      },
+      {
+        input: contactForm.querySelector("#contactEmail"),
+        errorEl: contactForm.querySelector("#contactEmailError"),
+        validate: (val) => {
+          if (!val) return "Please enter your email address.";
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)
+            ? ""
+            : "Please enter a valid email address.";
+        }
+      },
+      {
+        input: contactForm.querySelector("#contactMessage"),
+        errorEl: contactForm.querySelector("#contactMessageError"),
+        validate: (val) => (val.length > 0 ? "" : "Please enter a message.")
+      }
+    ];
+
+    function checkField(field) {
+      if (!field.input || !field.errorEl) return true;
+      const errorMessage = field.validate(field.input.value.trim());
+
+      if (errorMessage) {
+        field.input.setAttribute("aria-invalid", "true");
+        field.input.classList.add("input-error");
+        field.errorEl.textContent = errorMessage;
+        return false;
+      }
+
+      field.input.setAttribute("aria-invalid", "false");
+      field.input.classList.remove("input-error");
+      field.errorEl.textContent = "";
+      return true;
+    }
+
+    validators.forEach((field) => {
+      if (!field.input) return;
+      field.input.addEventListener("input", () => checkField(field));
+    });
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const results = validators.map(checkField);
+      const firstInvalid = validators.find((_, index) => !results[index]);
+
+      if (firstInvalid && firstInvalid.input) {
+        firstInvalid.input.focus();
+        return;
+      }
+
+      const confirmationEl = contactForm.querySelector("#contactSuccess");
+      if (confirmationEl) {
+        confirmationEl.textContent = "Message ready — thanks for reaching out!";
+      }
+      contactForm.reset();
+      validators.forEach((field) => {
+        if (field.input) {
+          field.input.setAttribute("aria-invalid", "false");
+          field.input.classList.remove("input-error");
+        }
+        if (field.errorEl) {
+          field.errorEl.textContent = "";
+        }
+      });
+    });
+  }
+
+  // Deliverable 3 (Bonus): Public GitHub API fetch with error handling
+  const githubCard = document.querySelector("#githubProfileCard");
+  if (githubCard) {
+    githubCard.textContent = "Loading GitHub profile...";
+
+    fetch("https://api.github.com/users/cvillarreal-stack")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((profile) => {
+        githubCard.innerHTML = "";
+
+        const nameHeading = document.createElement("h3");
+        nameHeading.textContent = profile.name || profile.login;
+
+        const bioPara = document.createElement("p");
+        bioPara.textContent = profile.bio || "GitHub user profile";
+
+        const repoPara = document.createElement("p");
+        repoPara.textContent = `Public repos: ${profile.public_repos}`;
+
+        githubCard.append(nameHeading, bioPara, repoPara);
+      })
+      .catch(() => {
+        githubCard.textContent = "Could not load GitHub profile right now.";
+      });
   }
 })();
