@@ -1,132 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home - Cody Villarreal</title>
-  <!-- Google Font Pairing: Roboto (Headings) + Inter (Body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto:wght@700&display=swap" rel="stylesheet">
-  <!-- Link external CSS file -->
-  <link rel="stylesheet" href="styles.css">
-  <!-- External JavaScript for DOM interactivity -->
-  <script src="script.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessible Form & API Fetch</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Cody Villarreal</h1>
-      <p>Welcome to my personal webpage!</p>
-    </div>
-    <nav aria-label="Main Navigation">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="about.html">About &amp; Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <main class="container">
+    <section class="card-section" aria-labelledby="form-heading">
+      <h1 id="form-heading">Contact & Feedback Form</h1>
 
-  <!-- Wavy Divider (Decorative - Hidden from screen readers & WAVE) -->
-  <div class="wave-container">
-    <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#1a1a2e"></path>
-    </svg>
-  </div>
+      <form id="accessibleForm" novalidate>
+        <fieldset>
+          <legend>Your Details</legend>
 
-  <main>
-    <section id="about" class="card-section">
-      <h2>About Me</h2>
-      <div class="about-flex">
-        <p>Hello! I am a student at Campus.edu and I'm taking Web Development and interested in technology and coding.</p>
-        <img class="profile-img"
-             src="https://dummyimage.com/150x150/cccccc/000000.png&text=Profile"
-             alt="Profile picture of Cody Villarreal">
-      </div>
-    </section>
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              autocomplete="name"
+              aria-describedby="fullNameError"
+            />
+            <span id="fullNameError" class="error-message" role="alert"></span>
+          </div>
 
-    <section id="hobbies" class="card-section">
-      <h2>My Favorite Hobbies</h2>
-      <article>
-        <h3>Web Development &amp; Tech</h3>
-        <p>Learning how the web works and building clean HTML structures.</p>
-      </article>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              placeholder="name@example.com"
+              aria-describedby="emailError"
+            />
+            <span id="emailError" class="error-message" role="alert"></span>
+          </div>
 
-      <article>
-        <h3>Top 3 Things I Enjoy:</h3>
-        <ol>
-          <li>Coding games on Godot</li>
-          <li>Watching Anime</li>
-          <li>Reading books</li>
-        </ol>
-      </article>
-    </section>
+          <div class="form-group">
+            <label for="topic">Inquiry Topic *</label>
+            <select id="topic" name="topic" aria-describedby="topicError">
+              <option value="">-- Select a topic --</option>
+              <option value="project">Project Collaboration</option>
+              <option value="feedback">Website Feedback</option>
+              <option value="question">General Question</option>
+            </select>
+            <span id="topicError" class="error-message" role="alert"></span>
+          </div>
 
-    <section id="interactive-lab" class="card-section" aria-labelledby="interactiveLabHeading">
-      <h2 id="interactiveLabHeading">Interactive DOM Playground</h2>
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              aria-describedby="messageError"
+            ></textarea>
+            <span id="messageError" class="error-message" role="alert"></span>
+          </div>
+        </fieldset>
 
-      <article>
-        <h3>Status Message Toggle</h3>
-        <p id="statusOutput">Current focus: Building interactive web pages and clean HTML/CSS.</p>
-        <button type="button" id="statusToggleBtn">Cycle Status</button>
-      </article>
-
-      <article id="liveAccentCard">
-        <h3>Live Style Preview</h3>
-        <label for="accentLiveInput">Type a CSS color name or hex code to update the border live:</label>
-        <input type="text" id="accentLiveInput" placeholder="e.g., #e94560 or teal" autocomplete="off">
-      </article>
-
-      <article>
-        <h3>Dynamic Item List</h3>
-        <form id="dynamicItemForm">
-          <label for="dynamicItemInput">Add a new item:</label>
-          <input type="text" id="dynamicItemInput" placeholder="Enter an item..." autocomplete="off">
-          <button type="submit">Add Item</button>
-        </form>
-        <ul id="dynamicItemList"></ul>
-      </article>
-
-      <article>
-        <h3>GitHub Profile Card</h3>
-        <div id="githubProfileCard" aria-live="polite"></div>
-      </article>
-    </section>
-
-    <section id="contact-section" class="card-section" aria-labelledby="contactFormHeading">
-      <h2 id="contactFormHeading">Contact Form</h2>
-      <form id="contactForm" novalidate>
-        <div>
-          <label for="contactName">Name</label>
-          <input type="text" id="contactName" name="name" aria-describedby="contactNameError">
-          <p id="contactNameError" class="error-text" role="alert"></p>
-        </div>
-
-        <div>
-          <label for="contactEmail">Email</label>
-          <input type="email" id="contactEmail" name="email" aria-describedby="contactEmailError">
-          <p id="contactEmailError" class="error-text" role="alert"></p>
-        </div>
-
-        <div>
-          <label for="contactMessage">Message</label>
-          <textarea id="contactMessage" name="message" rows="4" aria-describedby="contactMessageError"></textarea>
-          <p id="contactMessageError" class="error-text" role="alert"></p>
-        </div>
-
-        <button type="submit">Send Message</button>
-        <p id="contactSuccess" role="status" aria-live="polite"></p>
+        <button type="submit">Submit Form</button>
+        <p id="formSuccess" class="success-message" role="status" aria-live="polite"></p>
       </form>
+    </section>
+
+    <section class="card-section" aria-labelledby="api-heading">
+      <h2 id="api-heading">Daily Inspiration (Public API)</h2>
+      <button type="button" id="loadQuoteBtn">Fetch Random Quote</button>
+      <div id="apiResult" aria-live="polite">
+        <p>Click the button to load a quote from a public API.</p>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <div id="contact">
-      <h3>Contact Me</h3>
-      <p>Email: <a href="mailto:cvillarreal@my.campus.edu">cvillarreal@my.campus.edu</a></p>
-      <p>&copy; 2026 Cody Villarreal. All rights reserved.</p>
-    </div>
-  </footer>
+  <script src="script.js"></script>
 </body>
 </html>
