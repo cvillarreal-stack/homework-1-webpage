@@ -87,7 +87,7 @@
     });
   }
 
-  // Deliverable 2: Accessible contact form validation (no alert())
+  // Deliverable 2: Accessible contact form validation (4+ fields, no alert())
   const contactForm = document.querySelector("#contactForm");
   if (contactForm) {
     const validators = [
@@ -103,8 +103,13 @@
           if (!val) return "Please enter your email address.";
           return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)
             ? ""
-            : "Please enter a valid email address.";
+            : "Please enter a valid email address (must include @ and a domain).";
         }
+      },
+      {
+        input: contactForm.querySelector("#contactTopic"),
+        errorEl: contactForm.querySelector("#contactTopicError"),
+        validate: (val) => (val.length > 0 ? "" : "Please select or enter a topic.")
       },
       {
         input: contactForm.querySelector("#contactMessage"),
@@ -132,7 +137,8 @@
 
     validators.forEach((field) => {
       if (!field.input) return;
-      field.input.addEventListener("input", () => checkField(field));
+      const eventName = field.input.tagName === "SELECT" ? "change" : "input";
+      field.input.addEventListener(eventName, () => checkField(field));
     });
 
     contactForm.addEventListener("submit", (event) => {
