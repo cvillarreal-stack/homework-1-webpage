@@ -6,7 +6,7 @@
   ];
   let statusIndex = 0;
 
-  // Deliverable 1: DOM interactions (including querySelector + addEventListener)
+  // Optional DOM controls if present on a page
   const statusToggleBtn = document.querySelector("#statusToggleBtn");
   const statusOutput = document.querySelector("#statusOutput");
 
@@ -87,7 +87,7 @@
     });
   }
 
-  // Deliverable 2: Accessible form validation (4 fields, no alert(), auto-clear on edit)
+  // Accessible form validation (4 fields, no alert(), auto-clear on edit)
   const accessibleForm = document.querySelector("#accessibleForm");
   if (accessibleForm) {
     const validators = [
@@ -104,7 +104,7 @@
           if (!val.includes("@")) return "Email address must contain '@'.";
           return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)
             ? ""
-            : "Please enter a valid email address (e.g., name@example.com).";
+            : "Please enter a valid email address (for example, name@example.com).";
         }
       },
       {
@@ -180,7 +180,7 @@
     });
   }
 
-  // Deliverable 3 (Bonus): Public API fetch on #loadQuoteBtn with response.ok and .catch()
+  // Bonus: Public API fetch on #loadQuoteBtn with response.ok and .catch()
   const loadQuoteBtn = document.querySelector("#loadQuoteBtn");
   const apiResult = document.querySelector("#apiResult");
 
