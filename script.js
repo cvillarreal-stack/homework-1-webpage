@@ -87,36 +87,39 @@
     });
   }
 
-  // Deliverable 2: Accessible contact form validation (4+ fields, no alert())
-  const contactForm = document.querySelector("#contactForm");
-  if (contactForm) {
+  // Deliverable 2: Accessible form validation (4 fields, no alert(), auto-clear on edit)
+  const accessibleForm = document.querySelector("#accessibleForm");
+  if (accessibleForm) {
     const validators = [
       {
-        input: contactForm.querySelector("#contactName"),
-        errorEl: contactForm.querySelector("#contactNameError"),
-        validate: (val) => (val.length > 0 ? "" : "Please enter your name.")
+        input: accessibleForm.querySelector("#fullName"),
+        errorEl: accessibleForm.querySelector("#fullNameError"),
+        validate: (val) => (val.length > 0 ? "" : "Please enter your full name.")
       },
       {
-        input: contactForm.querySelector("#contactEmail"),
-        errorEl: contactForm.querySelector("#contactEmailError"),
+        input: accessibleForm.querySelector("#email"),
+        errorEl: accessibleForm.querySelector("#emailError"),
         validate: (val) => {
           if (!val) return "Please enter your email address.";
+          if (!val.includes("@")) return "Email address must contain '@'.";
           return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)
             ? ""
-            : "Please enter a valid email address (must include @ and a domain).";
+            : "Please enter a valid email address (e.g., name@example.com).";
         }
       },
       {
-        input: contactForm.querySelector("#contactTopic"),
-        errorEl: contactForm.querySelector("#contactTopicError"),
-        validate: (val) => (val.length > 0 ? "" : "Please select or enter a topic.")
+        input: accessibleForm.querySelector("#topic"),
+        errorEl: accessibleForm.querySelector("#topicError"),
+        validate: (val) => (val.length > 0 ? "" : "Please select an inquiry topic.")
       },
       {
-        input: contactForm.querySelector("#contactMessage"),
-        errorEl: contactForm.querySelector("#contactMessageError"),
+        input: accessibleForm.querySelector("#message"),
+        errorEl: accessibleForm.querySelector("#messageError"),
         validate: (val) => (val.length > 0 ? "" : "Please enter a message.")
       }
     ];
+
+    const confirmationEl = accessibleForm.querySelector("#formSuccess");
 
     function checkField(field) {
       if (!field.input || !field.errorEl) return true;
@@ -129,7 +132,7 @@
         return false;
       }
 
-      field.input.setAttribute("aria-invalid", "false");
+      field.input.removeAttribute("aria-invalid");
       field.input.classList.remove("input-error");
       field.errorEl.textContent = "";
       return true;
@@ -138,11 +141,20 @@
     validators.forEach((field) => {
       if (!field.input) return;
       const eventName = field.input.tagName === "SELECT" ? "change" : "input";
-      field.input.addEventListener(eventName, () => checkField(field));
+      field.input.addEventListener(eventName, () => {
+        checkField(field);
+        if (confirmationEl) {
+          confirmationEl.textContent = "";
+        }
+      });
     });
 
-    contactForm.addEventListener("submit", (event) => {
+    accessibleForm.addEventListener("submit", (event) => {
       event.preventDefault();
+      if (confirmationEl) {
+        confirmationEl.textContent = "";
+      }
+
       const results = validators.map(checkField);
       const firstInvalid = validators.find((_, index) => !results[index]);
 
@@ -151,14 +163,14 @@
         return;
       }
 
-      const confirmationEl = contactForm.querySelector("#contactSuccess");
       if (confirmationEl) {
-        confirmationEl.textContent = "Message ready — thanks for reaching out!";
+        confirmationEl.textContent = "Form validated — thanks for reaching out!";
       }
-      contactForm.reset();
+
+      accessibleForm.reset();
       validators.forEach((field) => {
         if (field.input) {
-          field.input.setAttribute("aria-invalid", "false");
+          field.input.removeAttribute("aria-invalid");
           field.input.classList.remove("input-error");
         }
         if (field.errorEl) {
@@ -168,34 +180,39 @@
     });
   }
 
-  // Deliverable 3 (Bonus): Public GitHub API fetch with error handling
-  const githubCard = document.querySelector("#githubProfileCard");
-  if (githubCard) {
-    githubCard.textContent = "Loading GitHub profile...";
+  // Deliverable 3 (Bonus): Public API fetch on #loadQuoteBtn with response.ok and .catch()
+  const loadQuoteBtn = document.querySelector("#loadQuoteBtn");
+  const apiResult = document.querySelector("#apiResult");
 
-    fetch("https://api.github.com/users/cvillarreal-stack")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Request failed with status ${response.status}`);
-        }
-        return response.json();
-      })
-      .then((profile) => {
-        githubCard.innerHTML = "";
+  if (loadQuoteBtn && apiResult) {
+    loadQuoteBtn.addEventListener("click", () => {
+      apiResult.textContent = "Loading quote...";
 
-        const nameHeading = document.createElement("h3");
-        nameHeading.textContent = profile.name || profile.login;
+      fetch("https://dummyjson.com/quotes/random")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`);
+          }
+          return response.json();
+        })
+        .then((data) => {
+          apiResult.innerHTML = "";
 
-        const bioPara = document.createElement("p");
-        bioPara.textContent = profile.bio || "GitHub user profile";
+          const quotePara = document.createElement("p");
+          quotePara.textContent = `"${data.quote}"`;
 
-        const repoPara = document.createElement("p");
-        repoPara.textContent = `Public repos: ${profile.public_repos}`;
+          const authorPara = document.createElement("p");
+          const authorStrong = document.createElement("strong");
+          authorStrong.textContent = `— ${data.author}`;
+          authorPara.appendChild(authorStrong);
 
-        githubCard.append(nameHeading, bioPara, repoPara);
-      })
-      .catch(() => {
-        githubCard.textContent = "Could not load GitHub profile right now.";
-      });
+          apiResult.append(quotePara, authorPara);
+        })
+        .catch((error) => {
+          console.error("Quote fetch error:", error);
+          apiResult.innerHTML =
+            '<p class="error-message" role="alert">Could not load quote right now. Please try again later.</p>';
+        });
+    });
   }
 })();
