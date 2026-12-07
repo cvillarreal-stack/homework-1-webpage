@@ -192,6 +192,7 @@ textarea:focus {
 
 /* Accessible Error State: High-contrast border + background + text (not color alone) */
 input[aria-invalid="true"],
+select[aria-invalid="true"],
 textarea[aria-invalid="true"] {
   border: 2.5px solid #c81e3b;
   background-color: #fff5f6;
