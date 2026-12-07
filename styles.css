@@ -15,8 +15,14 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3 {
+h1, h2, h3, .site-logo {
   font-family: 'Roboto', sans-serif;
+}
+
+.site-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
 }
 
 /* Flexbox Navigation Header (Gestalt: Similarity across all 3 pages) */
@@ -91,6 +97,7 @@ main > :not(section) {
   border-radius: 8px;
 }
 
+.card-section h1,
 .card-section h2 {
   color: #0f3460;
   margin-bottom: 12px;
@@ -214,6 +221,7 @@ textarea[aria-invalid="true"] {
 }
 
 .btn-submit,
+#loadQuoteBtn,
 #contactForm button[type="submit"],
 #statusToggleBtn,
 #dynamicItemForm button[type="submit"] {
@@ -230,6 +238,8 @@ textarea[aria-invalid="true"] {
 
 .btn-submit:hover,
 .btn-submit:focus,
+#loadQuoteBtn:hover,
+#loadQuoteBtn:focus,
 #contactForm button[type="submit"]:hover,
 #contactForm button[type="submit"]:focus,
 #statusToggleBtn:hover,
@@ -239,6 +249,22 @@ textarea[aria-invalid="true"] {
   background-color: #1a1a2e;
   outline: 3px solid #e94560;
   outline-offset: 2px;
+}
+
+#apiResult,
+#githubProfileCard {
+  margin-top: 12px;
+  padding: 14px;
+  background-color: #f8f9fa;
+  border: 1.5px solid #0f3460;
+  border-left: 4px solid #e94560;
+  border-radius: 6px;
+}
+
+#apiResult h3,
+#githubProfileCard h3 {
+  color: #1a1a2e;
+  margin-bottom: 6px;
 }
 
 #liveAccentCard {
@@ -290,20 +316,6 @@ textarea[aria-invalid="true"] {
   background-color: #9e152c;
   outline: 2px solid #1a1a2e;
   outline-offset: 2px;
-}
-
-#githubProfileCard {
-  margin-top: 10px;
-  padding: 14px;
-  background-color: #f8f9fa;
-  border: 1.5px solid #0f3460;
-  border-left: 4px solid #e94560;
-  border-radius: 6px;
-}
-
-#githubProfileCard h3 {
-  color: #1a1a2e;
-  margin-bottom: 6px;
 }
 
 /* 4. ID SELECTORS (Footer) */
